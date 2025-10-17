@@ -5,14 +5,14 @@ echo "🛑 Deteniendo PoC de RabbitMQ..."
 
 # Detener contenedores
 echo "Deteniendo contenedores Docker..."
-docker-compose down
+docker compose down
 
 # Limpiar volúmenes (opcional)
 read -p "¿Deseas eliminar los datos de RabbitMQ? (y/N): " -n 1 -r
 echo
 if [[ $REPLY =~ ^[Yy]$ ]]; then
     echo "Eliminando volúmenes..."
-    docker-compose down -v
+    docker compose down -v
     docker volume prune -f
 fi
 

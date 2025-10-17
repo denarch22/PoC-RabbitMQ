@@ -2,7 +2,7 @@
 .PHONY: help start stop build clean test-latency
 
 # Variables
-DOCKER_COMPOSE = docker-compose
+DOCKER_COMPOSE = docker compose
 DOTNET = dotnet
 
 help: ## Mostrar ayuda

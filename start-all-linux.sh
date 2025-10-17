@@ -8,7 +8,7 @@ if grep -q Microsoft /proc/version 2>/dev/null; then
     
     # Iniciar RabbitMQ
     echo "Iniciando RabbitMQ..."
-    docker-compose up -d
+    docker compose up -d
     
     echo "Esperando a que RabbitMQ esté listo..."
     sleep 10
@@ -54,7 +54,7 @@ else
     
     # Iniciar RabbitMQ
     echo "Iniciando RabbitMQ..."
-    docker-compose up -d
+    docker compose up -d
     
     echo "Esperando a que RabbitMQ esté listo..."
     sleep 10

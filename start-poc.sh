@@ -19,7 +19,7 @@ echo "✓ Docker encontrado"
 
 # Iniciar RabbitMQ con Docker Compose
 echo "Iniciando RabbitMQ..."
-docker-compose up -d
+docker compose up -d
 
 # Esperar a que RabbitMQ esté listo
 echo "Esperando a que RabbitMQ esté listo..."

@@ -62,6 +62,9 @@ El objetivo es publicar eventos desde un servicio backend y entregarlos a un cli
 # ✅ RECOMENDADO: Inicio automático en terminales separadas
 ./start-all-linux.sh
 
+# ✅ ALTERNATIVA: Inicio simple (sin abrir terminales automáticamente)
+./start-all-linux-simple.sh
+
 # ✅ RECOMENDADO: Parada automática completa
 ./stop-all-linux.sh
 
@@ -382,6 +385,7 @@ tasklist | findstr dotnet
 
 - `start-poc.sh` - Inicio manual paso a paso
 - `start-all-linux.sh` - **Recomendado**: Inicio automático en terminales separadas
+- `start-all-linux-simple.sh` - **Alternativa**: Inicio simple (sin abrir terminales automáticamente)
 - `stop-poc.sh` - Parada manual
 - `stop-all-linux.sh` - **Recomendado**: Parada automática completa
 - `test-latency.sh` - Prueba de latencia
@@ -392,6 +396,7 @@ tasklist | findstr dotnet
 | Función | Windows | Linux | Recomendado |
 |---------|---------|-------|-------------|
 | **Inicio automático** | `start-all-windows.bat` | `start-all-linux.sh` | ✅ Ambos |
+| **Inicio simple** | ❌ No disponible | `start-all-linux-simple.sh` | 🐧 Para problemas con terminales |
 | **Parada automática** | `stop-all-windows.bat` | `stop-all-linux.sh` | ✅ Ambos |
 | **Inicio manual** | `start-poc.bat` | `start-poc.sh` | ⚠️ Solo si necesitas control |
 | **Parada manual** | `stop-poc.bat` | `stop-poc.sh` | ⚠️ Solo si necesitas control |
@@ -452,6 +457,16 @@ PoC-RabbitMQ/
 
 ### Problemas específicos de Linux
 
+#### Docker Compose vs Docker Compose
+
+```bash
+# Versiones antiguas de Docker
+docker-compose up -d
+
+# Versiones nuevas de Docker (recomendado)
+docker compose up -d
+```
+
 #### Error de permisos de Docker
 
 ```bash
@@ -477,6 +492,18 @@ sudo kill -9 <PID>
 dotnet --version
 
 # Si no está instalado, seguir instrucciones de instalación arriba
+```
+
+#### Problemas con terminales automáticas
+
+```bash
+# Si el script automático falla, usa la versión simple
+./start-all-linux-simple.sh
+
+# Luego ejecuta manualmente en terminales separadas:
+# Terminal 1: dotnet run --project MessageGateway
+# Terminal 2: dotnet run --project WebClient  
+# Terminal 3: dotnet run --project MessageProducer
 ```
 
 ## 🛠️ Comandos Útiles (Linux)
